@@ -24,7 +24,7 @@ This file is the contract for what the app must keep doing. A feature is removed
 | Download location (internal storage or SD card / USB stick), moving the downloads | `DownloadStore.kt` (`baseDirs`, `moveTo`), `DownloadMoveLogic.kt`, `DownloadUi.kt` | yes | no | T-084. Local storage only, no cloud upload |
 | Change the main server of a playlist; edit all playlists on the phone | `PlaylistStore.kt` (`replaceAddress`), `PlaylistEditDialog.kt`, `PhoneEdit.kt`, `PhoneImport.kt` | yes | no | T-082. The new address is checked before the old one is replaced; settings move with it. Phone page is English only |
 | Sublist filter | `SublistStore.kt`, `SublistLogic.kt` | yes | unknown | Settings page "Sublists" removed in T-035. Saved filters stay on the device |
-| Live TV and TV guide (XMLTV) | `Epg.kt`, `EpgFull.kt` | yes | unknown | |
+| Live TV and TV guide (XMLTV) | `Epg.kt`, `EpgFull.kt` | yes | unknown | T-223: provider categories only by default (automatic genre categories switchable under Settings > Live TV & guide) |
 | Own TV guide: fallback, guide logos, manual channel choice (T-153) | `EpgOverrideLogic.kt`, `EpgPicker.kt`, `Epg.kt` | yes | unknown | |
 | Catch-up | `Catchup.kt`, `CatchupLogic.kt` | yes | unknown | Works only if the provider supplies it |
 | Live rewind with buffer | `LiveTimeshift.kt` | yes | unknown | |
@@ -52,7 +52,8 @@ This file is the contract for what the app must keep doing. A feature is removed
 | Profiles (max. 5) | `Profiles.kt` | yes | unknown | |
 | Parental control | `Parental.kt`, `ParentalLogic.kt` | yes | unknown | 4-digit PIN, SHA-256 with salt, lock after 5 failed attempts for 60 s |
 | Boomer mode (simplified interface) | `Boomer.kt` | yes | unknown | |
-| Styles: IPVIO, Minimal, Modern dark (background, menu, start page and cards in one step; colour theme stays) | `StyleLogic.kt`, `SettingsHub.kt` (`DesignPage`), `Store.kt` (`AppSettings.applyStyle`) | yes | no | T-212, issue #300; `docs/DESIGN.md` 2.6 |
+| Styles: SE TV, Minimal, Modern dark, Cinema (background, menu, start page and cards in one step; colour theme stays) | `StyleLogic.kt`, `SettingsHub.kt` (`DesignPage`), `Store.kt` (`AppSettings.applyStyle`) | yes | no | T-212 and T-222, issue #300; `docs/DESIGN.md` 2.6. Cinema: Midnight, menu with labels, banner every 15 s, wide scene preview. T-224: default style ("IPVIO" key) now shows as "SE TV" |
+| Update card at the top right while the shown playlist is refreshed (phase, percent, done or error), spinner on the reload button | `RefreshBadge.kt`, `RefreshBadgeLogic.kt`, `Header.kt`, `MainActivity.kt`, `HeaderRoomLogic.kt` | yes | no | T-221, issue #387 |
 | Demo mode ("Continue without playlist") | `DemoMode.kt` | yes | no | Memory only, nothing saved |
 | Live quality bundles, reminders, screen-edge calibration | `Live.kt`, `FitCalibration.kt` | yes | unknown | |
 

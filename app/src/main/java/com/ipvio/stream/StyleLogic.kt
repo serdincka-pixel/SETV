@@ -18,15 +18,19 @@ object StyleLogic {
     const val IPVIO = 0
     const val MINIMAL = 1
     const val MODERN_DARK = 2
+    /** T-222: the optional Cinema style of the styles plan (`docs/design/issue-300-themes-plan.md`), appended as id 3. */
+    const val CINEMA = 3
 
     /** Same values as `SidebarPrefs.LEFT` / `SidebarPrefs.TOP` (stored as `pos` in `ipvio_side`). */
     const val MENU_LEFT = 0
     const val MENU_TOP = 2
 
-    /** Indices into `Look.BGS` (stored as `look_bg`): "Deep blue" (default of new installs), "Graphite", "OLED black". */
+    /** Indices into `Look.BGS` (stored as `look_bg`): "Deep blue" (default of new installs), "Graphite", "OLED black", "Midnight". */
     const val BG_DEEP_BLUE = LookDefaultsLogic.NEW_DEFAULT_BG
     const val BG_GRAPHITE = 3
     const val BG_OLED_BLACK = 2
+    /** T-222: "Mitternacht" (index 1 in Look.BGS), the near-black ground of the Cinema style. */
+    const val BG_MIDNIGHT = 1
 
     /**
      * The settings a style writes. Defaults are the app's defaults (`General.init`, `SidebarPrefs.init`) with the
@@ -66,7 +70,9 @@ object StyleLogic {
     val STYLES: List<Style> = listOf(
         Style(IPVIO, Values(), neutralTiles = false),
         Style(MINIMAL, Values(bg = BG_GRAPHITE, homeClassic = true, heroSec = 0, trailerHome = false), neutralTiles = true),
-        Style(MODERN_DARK, Values(bg = BG_OLED_BLACK, menuPos = MENU_TOP, cardArt = 1, previewStyle = 1), neutralTiles = true)
+        Style(MODERN_DARK, Values(bg = BG_OLED_BLACK, menuPos = MENU_TOP, cardArt = 1, previewStyle = 1), neutralTiles = true),
+        // T-222: Cinema (premium, large screens): near-black Midnight ground, menu with labels, slower banner, wide preview
+        Style(CINEMA, Values(bg = BG_MIDNIGHT, menuLabels = true, heroSec = 15, previewStyle = 1), neutralTiles = false)
     )
 
     /** Stored value -> style id; missing, negative or unknown values fall back to [IPVIO]. */

@@ -43,6 +43,7 @@ class DictT212Test {
         val en = rows(DictT212).associate { it[0] to it[1] }
         assertEquals("Style", en["Stil"])
         assertEquals("Modern dark", en["Modern dunkel"])
+        assertEquals("Cinema", en["Kino"])
         assertEquals("Changes: {0}", en["Ändert: {0}"])
         assertEquals("Card picture", en["Kartenbild"])
     }
@@ -52,19 +53,20 @@ class DictT212Test {
         // STYLE_DESCRIPTIONS, styleSettingLabel)
         val keys = rows(DictT212).map { it[0] }.toSet()
         listOf(
-            "Stil", "Minimal", "Modern dunkel",
+            "Stil", "Minimal", "Modern dunkel", "Kino",
             "Der Standard: große Vorschau, Menü links, Tiefblau.",
             "Ruhig: klassische Startseite, stehendes Banner, ohne Trailer, Graphit.",
             "Menü oben, Szenenbilder, breite Vorschau, OLED-Schwarz.",
+            "Kino-Abend: nahezu schwarzer Grund, Menü mit Text, ruhiger Banner, breite Vorschau.",
             "Ändert: {0}", "Dieser Stil ist eingestellt.", "Die Einstellungen der Startseite gelten für alle Profile.",
             "Ein Stil stellt Anordnung, Menü, Startseite und Hintergrund ein. Dein Farbthema bleibt. Danach kannst du alles einzeln ändern.",
             "Stil „{0}“ übernommen", "Kartenbild"
         ).forEach { assertTrue("missing key: $it", it in keys) }
-        assertEquals(12, keys.size)
+        assertEquals(14, keys.size)
     }
 
     @Test fun thereIsOneNameAndOneDescriptionPerStyle() {
-        // three styles (StyleLogic.STYLES): IPVIO keeps its brand name and needs no row
-        assertEquals(3, StyleLogic.STYLES.size)
+        // four styles (StyleLogic.STYLES): SE TV keeps its brand name and needs no row
+        assertEquals(4, StyleLogic.STYLES.size)
     }
 }

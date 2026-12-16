@@ -8,7 +8,7 @@ package com.ipvio.stream
 object LookDefaultsLogic {
     /** Index of "Tiefblau" (#070B14) in `Look.BGS`. */
     const val NEW_DEFAULT_BG = 4
-    /** Index of "IPVIO Navy", the default before T-126. */
+    /** Index of "SE TV Navy", the default before T-126. */
     const val LEGACY_BG = 0
 
     fun isFreshInstall(hasAccent: Boolean, hasBg: Boolean, hasVersion: Boolean): Boolean = !hasAccent && !hasBg && !hasVersion

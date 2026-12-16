@@ -53,7 +53,8 @@ object SettingsReset {
                 LiveSettings.setRecDir(ctx, 0)
                 LiveSettings.setRecPad(ctx, 3)
                 LiveSettings.setUpIsNext(ctx, false)
-                LiveSettings.setGenres(ctx, true)
+                // T-223: default is provider categories only
+                LiveSettings.setGenres(ctx, false)
                 LiveSettings.setGuidePreview(ctx, false)
                 Reminders.setLead(ctx, DEFAULT_REMINDER_LEAD_MIN)
                 PlayerButtonPrefs.reset(ctx)

@@ -34,8 +34,12 @@ object LiveSettings {
     /** Up = next channel and Down = previous channel in Live TV (T-052). false = default: Up = previous. */
     var upIsNext by mutableStateOf(false)
         private set
-    /** #96: automatic genre categories (Sport, Movies, ...) before the provider's categories in Live TV. Default on, as before. */
-    var genres by mutableStateOf(true)
+    /**
+     * #96: automatic genre categories (Sport, Movies, ...) before the provider's categories in Live TV.
+     * T-223: default off, so Live TV lists only the provider's own categories (like TiviMate); can be switched on in
+     * Settings > Live TV & guide > "Genre categories in Live TV".
+     */
+    var genres by mutableStateOf(false)
         private set
     /** T-168 (#221): OK on a channel in the TV guide first shows it in a muted preview window. Default off. */
     var guidePreview by mutableStateOf(false)
@@ -51,13 +55,16 @@ object LiveSettings {
         recDir = p.getInt("dir", 0).coerceAtLeast(0)
         recPad = p.getInt("pad", 3).coerceIn(0, 30)
         upIsNext = p.getBoolean("up_next", false)
-        genres = p.getBoolean("genres", true)
+        // T-223: one-time migration: existing installs start with provider categories only once; a choice made afterwards stays
+        val migrated = p.getInt("ver", 0) >= 1
+        genres = LiveGenreLogic.genresDefault(p.getBoolean("genres", false), migrated)
+        if (!migrated) p.edit().putBoolean("genres", genres).putInt("ver", 1).apply()
         guidePreview = p.getBoolean("guide_preview", false)
     }
 
     private fun save(c: Context) = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
         .putBoolean("ts", timeshift).putInt("mb", bufferMb).putInt("dir", recDir).putInt("pad", recPad)
-        .putBoolean("up_next", upIsNext).putBoolean("genres", genres).putBoolean("guide_preview", guidePreview).apply()
+        .putBoolean("up_next", upIsNext).putBoolean("genres", genres).putBoolean("guide_preview", guidePreview).putInt("ver", 1).apply()
 
     fun setUpIsNext(c: Context, v: Boolean) { upIsNext = v; save(c) }
     fun setGenres(c: Context, v: Boolean) { genres = v; save(c) }

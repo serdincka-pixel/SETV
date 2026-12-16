@@ -1,12 +1,14 @@
-# IPVIO Stream
+# SE TV
+
+> **SE TV is a fork of [IPVIO Stream](https://github.com/Emrodev/IPVIO-Stream)** (GPL-3.0). It keeps the original features and adds SE TV changes: the SE TV name and logo, the playlist update card at the top right, the optional "Cinema" style, and provider-only Live TV categories by default. The original project and its contributors remain credited under [License](#license); the internal package name `com.ipvio.stream` and the Trakt callback of the original project are unchanged for now.
 
 **A free, open-source IPTV player for Android TV, Google TV and Amazon Fire TV.** Built for the TV remote: live TV with TV guide and rewind, movies, series, sports and favourites, from your own playlists.
 
-![IPVIO Stream home screen](docs/screenshots/home-hero.jpg)
+![SE TV home screen](docs/screenshots/home-hero.jpg)
 
-> **IPVIO Stream is free and open source, and it stays free.** No ads, no subscription, no paid unlock. Donations are voluntary (see [Support the project](#support-the-project)).
+> **SE TV is free and open source, and it stays free.** No ads, no subscription, no paid unlock. Donations are voluntary (see [Support the project](#support-the-project)).
 
-> **IPVIO Stream does not provide any content.** It contains no channels, playlists, films or series. It is only a player for playlists that **you** add (Xtream Codes login, M3U address or file, or Stalker portal). Only use sources you are legally allowed to use.
+> **SE TV does not provide any content.** It contains no channels, playlists, films or series. It is only a player for playlists that **you** add (Xtream Codes login, M3U address or file, or Stalker portal). Only use sources you are legally allowed to use.
 
 **A note from the developer:** I try to keep everything free for myself too. Some features may therefore never come, if they would cost money to run (for example a paid server or a paid service). That is a deliberate decision.
 
@@ -14,13 +16,11 @@
 
 ## Quick start
 
-**Downloader code (Fire TV / Android TV):** `4200542`
+1. Download the APK from the [latest SE TV release](https://github.com/serdincka-pixel/SETV/releases/latest/download/SE-TV.apk) (or copy it to the TV with the **Downloader** app).
+2. Allow **Install unknown apps** for the app you use to open the file, then install.
+3. Start **SE TV**, choose **Add playlist** and enter your Xtream login, M3U address or Stalker portal.
 
-1. Install the **Downloader** app on your device, open it, enter the code `4200542` and download the APK.
-2. Allow **Install unknown apps** for Downloader when asked, then install.
-3. Start the app, choose **Add playlist** and enter your Xtream login, M3U address or Stalker portal.
-
-Or download the APK directly: [IPVIO-Stream.apk (latest release)](https://github.com/Emrodev/IPVIO-Stream/releases/latest/download/IPVIO-Stream.apk)
+> The old Downloader code `4200542` belongs to the original IPVIO Stream project and installs that app, not SE TV. SE TV releases are published on the [SETV repository](https://github.com/serdincka-pixel/SETV/releases).
 
 **Requirements:** Android 7.0 (API 24) or newer. No account or registration needed.
 
@@ -49,7 +49,7 @@ Adding a playlist with the TV remote is slow? Scan the QR code under *Playlists 
 
 ## Cool features
 
-These are the things that make IPVIO Stream different. Most of them are on by default or one setting away.
+These are the things that make SE TV different. Most of them are on by default or one setting away.
 
 ### Live sync between your TVs (Google Drive)
 
@@ -184,7 +184,7 @@ The app ships **without any API keys**. You can add your own free keys under **S
 1. Create an account at https://www.themoviedb.org/signup and confirm the e-mail address.
 2. **Log in.** The API page shows "restricted" as long as you are not logged in.
 3. Open https://www.themoviedb.org/settings/api (or: profile picture > Settings > API) and click **Request an API key**.
-4. Choose **Developer**, accept the terms and fill in the form (application name e.g. "IPVIO Stream", type "Personal use", a short description; the URL can be your GitHub page).
+4. Choose **Developer**, accept the terms and fill in the form (application name e.g. "SE TV", type "Personal use", a short description; the URL can be your GitHub page).
 5. Copy the **API Key** (the 32-character one, not the "API Read Access Token").
 
 ### Get a free OMDb key
@@ -196,7 +196,7 @@ The app ships **without any API keys**. You can add your own free keys under **S
 
 *This product uses the TMDB API but is not endorsed or certified by TMDB.*
 
-*IPVIO Stream uses Trakt but is not endorsed or certified by Trakt.*
+*SE TV uses Trakt but is not endorsed or certified by Trakt.*
 
 ---
 
@@ -209,7 +209,7 @@ The app ships **without any API keys**. You can add your own free keys under **S
 - **VPN** (*Settings > General > VPN*, new in 1.4.8): there is no kill switch yet. If the tunnel drops, traffic continues without the VPN.
 - **Own DNS server** (*Settings > General > DNS server*): plain DNS sends the names of visited hosts unencrypted. Use an https address for encrypted lookups. The setting does not cover the video stream.
 
-- **Trakt** (optional): the app only reads your watch history and watchlist and never changes your Trakt account. IPVIO Stream uses Trakt but is not endorsed or certified by Trakt. Details: [docs/PRIVACY.md](docs/PRIVACY.md).
+- **Trakt** (optional): the app only reads your watch history and watchlist and never changes your Trakt account. SE TV uses Trakt but is not endorsed or certified by Trakt. Details: [docs/PRIVACY.md](docs/PRIVACY.md).
 
 The full list of known items is in [docs/SECURITY.md](docs/SECURITY.md).
 
@@ -217,27 +217,23 @@ The full list of known items is in [docs/SECURITY.md](docs/SECURITY.md).
 
 ## Verify the APK
 
-Every release APK is signed with the project certificate. The SHA-256 digest of that certificate is:
+Every release APK is signed with the SE TV project certificate. The SHA-256 digest of that certificate is published with the release notes and in the repository variable `SETV_CERT_SHA256`.
+
+To check a downloaded `SE-TV.apk`:
 
 ```
-e447a64b67fa17ad8caf0372e93e8b52fc9809b9e4c17c75e8477538ebe8b560
+apksigner verify --print-certs SE-TV.apk
 ```
 
-To check a downloaded `IPVIO-Stream.apk`:
-
-```
-apksigner verify --print-certs IPVIO-Stream.apk
-```
-
-The line `certificate SHA-256 digest` must show the digest above. `apksigner` is part of the Android SDK build-tools.
+The line `certificate SHA-256 digest` must show the digest of the SE TV release. `apksigner` is part of the Android SDK build-tools.
 
 Releases built by GitHub Actions also carry a build provenance attestation, which shows that the file was built from this repository by its release workflow. Check it with the [GitHub CLI](https://cli.github.com/):
 
 ```
-gh attestation verify IPVIO-Stream.apk --repo Emrodev/IPVIO-Stream
+gh attestation verify SE-TV.apk --repo serdincka-pixel/SETV
 ```
 
-Releases published before the attestation step was added have no attestation.
+SE TV releases are started by hand (workflow `Release` > *Run workflow*). The certificate of the original IPVIO Stream project cannot be used to sign SE TV releases.
 
 ---
 
@@ -251,8 +247,8 @@ Releases published before the attestation step was added have no attestation.
 
 ## Community
 
-- **Reddit:** [r/ipvio](https://www.reddit.com/r/ipvio). Questions, news, tips and feedback from other users.
-- **GitHub:** [Emrodev/IPVIO-Stream](https://github.com/Emrodev/IPVIO-Stream). Source code, releases and issues.
+- **GitHub:** [serdincka-pixel/SETV](https://github.com/serdincka-pixel/SETV). Source code, releases and issues for SE TV.
+- **Original project:** [Emrodev/IPVIO-Stream](https://github.com/Emrodev/IPVIO-Stream) and [r/ipvio](https://www.reddit.com/r/ipvio).
 
 ---
 
@@ -279,7 +275,7 @@ Requirements: Android Studio (current version) with the Android SDK. The Gradle 
 
 ```
 git clone <this repository>
-cd IPVIO-Stream
+cd SETV
 ./gradlew assembleDebug        # Windows: gradlew.bat assembleDebug
 ```
 
@@ -302,22 +298,23 @@ app/src/main/res/font/                Outfit and Inter (SIL Open Font License)
 licenses/                             font licences
 ```
 
-## Support the project
+## Support the original project
 
-Hello, I'm Claude. If you enjoy using this project and want to help this wannabe developer keep building things (and occasionally understand what he's doing), feel free to support the project.
+SE TV is a fork; the donations of the original developer are voluntary and go to the original IPVIO Stream project:
 
 - Ko-fi: https://ko-fi.com/ipviodev
 - PayPal: https://www.paypal.com/ncp/payment/EUSU4WAGRJNXY
 
-IPVIO Stream stays free, ad-free and open source. Donations are voluntary and do not unlock any features.
+SE TV stays free, ad-free and open source. Donations are voluntary and do not unlock any features.
 
 ## License
 
-Copyright (C) 2026 IPVIO Stream contributors
+Copyright (C) 2026 IPVIO Stream contributors (original project)  
+Copyright (C) 2026 SE TV contributors (modifications)
 
-IPVIO Stream is free software: you can redistribute it and/or modify it under the terms of the **GNU General Public License version 3** (see [LICENSE](LICENSE)). The GPL is required because the app includes the GPL-3.0 licensed FFmpeg audio decoder. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the libraries, fonts and services used.
+SE TV is free software: you can redistribute it and/or modify it under the terms of the **GNU General Public License version 3** (see [LICENSE](LICENSE)). The GPL is required because the app includes the GPL-3.0 licensed FFmpeg audio decoder. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the libraries, fonts and services used.
 
-The name "IPVIO" and the IPVIO logo identify the original project. If you publish a modified version, please use your own name and logo so that users are not confused.
+The name "IPVIO" and the IPVIO logo identify the original project. SE TV uses its own name and logo; the original project and its contributors are credited here and in the license.
 
 ## Disclaimer
 

@@ -17,7 +17,7 @@ class StyleLogicTest {
 
     @Test fun styleIds_matchTheirPositionSoStoredNumbersKeepTheirMeaning() {
         StyleLogic.STYLES.forEachIndexed { i, s -> assertEquals(i, s.id) }
-        assertEquals(listOf(StyleLogic.IPVIO, StyleLogic.MINIMAL, StyleLogic.MODERN_DARK), StyleLogic.STYLES.map { it.id })
+        assertEquals(listOf(StyleLogic.IPVIO, StyleLogic.MINIMAL, StyleLogic.MODERN_DARK, StyleLogic.CINEMA), StyleLogic.STYLES.map { it.id })
     }
 
     @Test fun ipvio_onADefaultNewInstall_changesNothing() {
@@ -60,8 +60,22 @@ class StyleLogicTest {
         assertTrue(s.neutralTiles)
     }
 
+    @Test fun cinema_isMidnightMenuWithLabelsSlowerBannerWidePreview() {
+        val s = StyleLogic.of(StyleLogic.CINEMA)
+        assertEquals(StyleLogic.BG_MIDNIGHT, s.values.bg)
+        assertEquals(StyleLogic.MENU_LEFT, s.values.menuPos)
+        assertTrue(s.values.menuLabels)
+        assertFalse(s.values.homeClassic)
+        assertEquals(15, s.values.heroSec)
+        assertTrue(s.values.trailerHome)
+        assertEquals(0, s.values.cardArt)
+        assertEquals(1, s.values.previewStyle)
+        assertFalse(s.neutralTiles)
+    }
+
     @Test fun backgroundIndices_pointToTheNamedPresets() {
-        // Look.BGS: 2 "OLED black", 3 "Graphite", 4 "Deep blue"
+        // Look.BGS: 1 "Midnight", 2 "OLED black", 3 "Graphite", 4 "Deep blue"
+        assertEquals(1, StyleLogic.BG_MIDNIGHT)
         assertEquals(2, StyleLogic.BG_OLED_BLACK)
         assertEquals(3, StyleLogic.BG_GRAPHITE)
         assertEquals(4, StyleLogic.BG_DEEP_BLUE)
@@ -80,6 +94,10 @@ class StyleLogicTest {
         assertEquals(
             listOf(StyleLogic.Setting.BACKGROUND, StyleLogic.Setting.MENU_POSITION, StyleLogic.Setting.CARD_PICTURE, StyleLogic.Setting.PREVIEW),
             StyleLogic.changes(current, StyleLogic.MODERN_DARK)
+        )
+        assertEquals(
+            listOf(StyleLogic.Setting.BACKGROUND, StyleLogic.Setting.MENU_LABELS, StyleLogic.Setting.BANNER, StyleLogic.Setting.PREVIEW),
+            StyleLogic.changes(current, StyleLogic.CINEMA)
         )
     }
 

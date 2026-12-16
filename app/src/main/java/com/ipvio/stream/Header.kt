@@ -124,8 +124,8 @@ fun HeaderBar(
             ProfileCircle(onProfile)
         }
         // T-217: while the genre detection card shows at the top right (MetaBadge), keep room for it, as BrowseScreen does,
-        // so the bell and profile buttons stay visible and reachable
-        if (Classifier.running && Classifier.total > 0) {
+        // so the bell and profile buttons stay visible and reachable. T-221: the same for the update card (RefreshBadge).
+        if (HeaderRoomLogic.needsRoom(Classifier.running, Classifier.total, TopBadgeState.refreshShown)) {
             Spacer(Modifier.width(HeaderRoomLogic.reserveDp(MetaBadgeWidth.value, MetaBadgeEnd.value, dpx(36).value).dp))
         }
     }
@@ -337,13 +337,29 @@ private fun BellButton(onReminder: (Reminder) -> Unit, onNewEpisode: (String) ->
     }
 }
 
-/** T-171 (#232): reloads the active playlist (live channels, guide data, movies, series) from the home screen; the loading overlay shows the progress. */
+/**
+ * T-171 (#232): reloads the active playlist (live channels, guide data, movies, series) from the home screen; the loading overlay shows the progress.
+ * T-221 (issue #387): while a load runs (download or parse), the icon becomes a spinner; the update card at the top right shows phase and percent.
+ */
 @Composable
 private fun ReloadButton() {
     val ctx = androidx.compose.ui.platform.LocalContext.current
-    RoundHeaderButton(AIcon.Refresh, onClick = {
-        if (PlaylistStore.reloadActiveAsync(ctx)) AppToast.show(ctx, Lang.tr("Aktive Playlist neu laden"))
-    })
+    val busy = PlaylistStore.loading && PlaylistStore.heavy
+    var f by remember { mutableStateOf(false) }
+    Box(
+        Modifier.size(dpx(48)).clip(CircleShape)
+            .background(if (f) DS.FocusFill else Color.Transparent)
+            .onFocusChanged { f = it.isFocused }
+            .trackFocus()
+            .clickable {
+                // A second press during a load does nothing (HomeReloadLogic.canStart), as before
+                if (PlaylistStore.reloadActiveAsync(ctx)) AppToast.show(ctx, Lang.tr("Aktive Playlist neu laden"))
+            },
+        contentAlignment = Alignment.Center
+    ) {
+        if (busy) Spinner(if (f) DS.FocusInk else Color.White, Modifier.size(dpx(20)))
+        else AppIcon(AIcon.Refresh, if (f) DS.FocusInk else Color.White, size = dpx(22))
+    }
 }
 
 /** Clock next to the profile (setting "Show clock", default on). Follows the time zone and time format from the settings. */

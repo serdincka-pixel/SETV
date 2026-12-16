@@ -606,8 +606,8 @@ var restoreIdx by remember { mutableIntStateOf(state.focused) }
                     Text("Zurück = Filter", color = Muted, fontSize = 15.sp)
                     FocusCounter(state, list.size)
                 }
-                // Space for the genre display at the top right so it covers nothing
-                if (Classifier.running) Spacer(Modifier.width(MetaBadgeWidth - 10.dp))
+                // Space for the genre display at the top right so it covers nothing (T-221: also for the update card)
+                if (HeaderRoomLogic.needsRoom(Classifier.running, Classifier.total, TopBadgeState.refreshShown)) Spacer(Modifier.width(MetaBadgeWidth - 10.dp))
             }
             Spacer(Modifier.height(2.dp))
             Box(Modifier.onFocusChanged { inFilters = it.hasFocus }) {

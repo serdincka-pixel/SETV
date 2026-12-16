@@ -80,7 +80,7 @@ val Muted = Color(0xFFA0A6B8)
 
 /**
  * Color tokens (round 17). Neutral text levels apply in every design; surfaces derive from the chosen design (Look).
- * Contrast on IPVIO Navy #0B0F19 (WCAG): TextHi 17:1, TextMid 12:1, TextLow/Muted 7.9:1; on the lightest surface always ≥ 5.9:1.
+ * Contrast on SE TV Navy #0B0F19 (WCAG): TextHi 17:1, TextMid 12:1, TextLow/Muted 7.9:1; on the lightest surface always ≥ 5.9:1.
  * Focus: buttons white with dark text, cards white frame (T-113: no shadow).
  */
 object Tok {

@@ -20,6 +20,8 @@ val DictT212 = """
 Stil¦Style¦Stil¦Stil¦Stil¦Stil¦Estilo¦Style¦Stile
 Minimal¦Minimal¦Minimal¦Minimalno¦Minimalno¦Minimalno¦Minimalista¦Minimaliste¦Minimal
 Modern dunkel¦Modern dark¦Modern koyu¦Moderno tamno¦Moderno tamno¦Moderno tamno¦Oscuro moderno¦Sombre moderne¦Scuro moderno
+Kino¦Cinema¦Sinema¦Kino¦Kino¦Kino¦Cine¦Cinéma¦Cinema
+Kino-Abend: nahezu schwarzer Grund, Menü mit Text, ruhiger Banner, breite Vorschau.¦Cinema night: near-black ground, menu with labels, calmer banner, wide preview.¦Sinema gecesi: neredeyse siyah zemin, yazılı menü, daha sakin afiş, geniş önizleme.¦Kino veče: gotovo crna podloga, meni s tekstom, mirniji baner, široki pregled.¦Kino večer: gotovo crna pozadina, izbornik s tekstom, mirniji banner, široki pregled.¦Kino veče: gotovo crna pozadina, meni sa tekstom, mirniji baner, široki pregled.¦Noche de cine: fondo casi negro, menú con texto, banner más pausado, vista previa ancha.¦Soirée cinéma : fond presque noir, menu avec texte, bannière plus calme, aperçu large.¦Serata cinema: sfondo quasi nero, menu con testo, banner più calmo, anteprima larga.
 Der Standard: große Vorschau, Menü links, Tiefblau.¦The default: big preview, menu on the left, Deep blue.¦Varsayılan: büyük önizleme, menü solda, Koyu mavi.¦Standard: veliki pregled, meni lijevo, Tamnoplava.¦Zadano: veliki pregled, izbornik lijevo, Tamnoplava.¦Podrazumevano: veliki pregled, meni levo, Tamnoplava.¦El estándar: vista previa grande, menú a la izquierda, Azul profundo.¦Par défaut : grand aperçu, menu à gauche, Bleu profond.¦Predefinito: anteprima grande, menu a sinistra, Blu profondo.
 Ruhig: klassische Startseite, stehendes Banner, ohne Trailer, Graphit.¦Calm: classic home screen, still banner, no trailer, Graphite.¦Sakin: klasik ana ekran, sabit afiş, fragman yok, Grafit.¦Mirno: klasični početni ekran, mirujući baner, bez trailera, Grafit.¦Mirno: klasični početni zaslon, mirujući banner, bez trailera, Grafit.¦Mirno: klasični početni ekran, nepomični baner, bez trejlera, Grafit.¦Tranquilo: inicio clásico, banner fijo, sin tráiler, Grafito.¦Calme : accueil classique, bannière fixe, sans bande-annonce, Graphite.¦Tranquillo: home classica, banner fisso, senza trailer, Grafite.
 Menü oben, Szenenbilder, breite Vorschau, OLED-Schwarz.¦Menu at the top, still images, wide preview, OLED black.¦Menü üstte, sahne görselleri, geniş önizleme, OLED siyahı.¦Meni gore, prizori, široki pregled, OLED crna.¦Izbornik gore, prizori, široki pregled, OLED crna.¦Meni gore, prizori, široki pregled, OLED crna.¦Menú arriba, imágenes de escena, vista previa ancha, Negro OLED.¦Menu en haut, images de scène, aperçu large, Noir OLED.¦Menu in alto, immagini di scena, anteprima larga, Nero OLED.
@@ -35,6 +37,8 @@ val DictT212Nl = """
 Stil¦Stijl
 Minimal¦Minimaal
 Modern dunkel¦Modern donker
+Kino¦Cinema
+Kino-Abend: nahezu schwarzer Grund, Menü mit Text, ruhiger Banner, breite Vorschau.¦Filmavond: bijna zwarte achtergrond, menu met tekst, rustigere banner, breed voorbeeld.
 Der Standard: große Vorschau, Menü links, Tiefblau.¦Standaard: groot voorbeeld, menu links, Diepblauw.
 Ruhig: klassische Startseite, stehendes Banner, ohne Trailer, Graphit.¦Rustig: klassiek startscherm, stilstaande banner, geen trailer, Grafiet.
 Menü oben, Szenenbilder, breite Vorschau, OLED-Schwarz.¦Menu bovenaan, scènebeelden, breed voorbeeld, OLED-zwart.
@@ -50,6 +54,8 @@ val DictT212Ar = """
 Stil¦النمط
 Minimal¦بسيط
 Modern dunkel¦داكن عصري
+Kino¦سينما
+Kino-Abend: nahezu schwarzer Grund, Menü mit Text, ruhiger Banner, breite Vorschau.¦ليلة سينما: خلفية شبه سوداء، قائمة بالنصوص، لافتة أهدأ، معاينة عريضة.
 Der Standard: große Vorschau, Menü links, Tiefblau.¦الافتراضي: معاينة كبيرة، القائمة على اليسار، أزرق داكن.
 Ruhig: klassische Startseite, stehendes Banner, ohne Trailer, Graphit.¦هادئ: شاشة رئيسية كلاسيكية، لافتة ثابتة، بدون إعلان تشويقي، غرافيت.
 Menü oben, Szenenbilder, breite Vorschau, OLED-Schwarz.¦القائمة في الأعلى، صور المشاهد، معاينة عريضة، أسود OLED.
@@ -65,6 +71,8 @@ val DictT212Pl = """
 Stil¦Styl
 Minimal¦Minimalistyczny
 Modern dunkel¦Nowoczesny ciemny
+Kino¦Kino
+Kino-Abend: nahezu schwarzer Grund, Menü mit Text, ruhiger Banner, breite Vorschau.¦Wieczór kinowy: niemal czarne tło, menu z tekstem, spokojniejszy baner, szeroki podgląd.
 Der Standard: große Vorschau, Menü links, Tiefblau.¦Domyślny: duży podgląd, menu po lewej, Głęboki błękit.
 Ruhig: klassische Startseite, stehendes Banner, ohne Trailer, Graphit.¦Spokojny: klasyczny ekran główny, nieruchomy baner, bez zwiastuna, Grafit.
 Menü oben, Szenenbilder, breite Vorschau, OLED-Schwarz.¦Menu u góry, kadry, szeroki podgląd, Czerń OLED.
@@ -80,6 +88,8 @@ val DictT212Zh = """
 Stil¦风格
 Minimal¦极简
 Modern dunkel¦现代深色
+Kino¦影院
+Kino-Abend: nahezu schwarzer Grund, Menü mit Text, ruhiger Banner, breite Vorschau.¦影院之夜：近黑背景，带文字的菜单，更舒缓的横幅，宽预览。
 Der Standard: große Vorschau, Menü links, Tiefblau.¦默认：大预览，菜单在左侧，深蓝。
 Ruhig: klassische Startseite, stehendes Banner, ohne Trailer, Graphit.¦安静：经典首页，静止横幅，无预告片，石墨。
 Menü oben, Szenenbilder, breite Vorschau, OLED-Schwarz.¦菜单在顶部，静态图，宽预览，OLED 黑。
@@ -95,6 +105,8 @@ val DictT212Pt = """
 Stil¦Estilo
 Minimal¦Minimalista
 Modern dunkel¦Escuro moderno
+Kino¦Cinema
+Kino-Abend: nahezu schwarzer Grund, Menü mit Text, ruhiger Banner, breite Vorschau.¦Noite de cinema: fundo quase preto, menu com texto, banner mais calmo, pré-visualização larga.
 Der Standard: große Vorschau, Menü links, Tiefblau.¦O padrão: pré-visualização grande, menu à esquerda, Azul profundo.
 Ruhig: klassische Startseite, stehendes Banner, ohne Trailer, Graphit.¦Calmo: tela inicial clássica, banner fixo, sem trailer, Grafite.
 Menü oben, Szenenbilder, breite Vorschau, OLED-Schwarz.¦Menu no topo, imagens de cena, pré-visualização larga, Preto OLED.
@@ -110,6 +122,8 @@ val DictT212He = """
 Stil¦סגנון
 Minimal¦מינימלי
 Modern dunkel¦כהה מודרני
+Kino¦קולנוע
+Kino-Abend: nahezu schwarzer Grund, Menü mit Text, ruhiger Banner, breite Vorschau.¦ערב קולנוע: רקע כמעט שחור, תפריט עם טקסט, באנר רגוע יותר, תצוגה מקדימה רחבה.
 Der Standard: große Vorschau, Menü links, Tiefblau.¦ברירת המחדל: תצוגה מקדימה גדולה, תפריט משמאל, כחול עמוק.
 Ruhig: klassische Startseite, stehendes Banner, ohne Trailer, Graphit.¦רגוע: מסך בית קלאסי, באנר קבוע, בלי טריילר, גרפיט.
 Menü oben, Szenenbilder, breite Vorschau, OLED-Schwarz.¦תפריט למעלה, תמונות סצנה, תצוגה מקדימה רחבה, שחור OLED.
@@ -125,6 +139,8 @@ val DictT212Uk = """
 Stil¦Стиль
 Minimal¦Мінімалістичний
 Modern dunkel¦Сучасний темний
+Kino¦Кіно
+Kino-Abend: nahezu schwarzer Grund, Menü mit Text, ruhiger Banner, breite Vorschau.¦Кіно-вечір: майже чорне тло, меню з текстом, спокійніший банер, широкий перегляд.
 Der Standard: große Vorschau, Menü links, Tiefblau.¦Типовий: великий попередній перегляд, меню ліворуч, Темно-синій.
 Ruhig: klassische Startseite, stehendes Banner, ohne Trailer, Graphit.¦Спокійний: класичний головний екран, нерухомий банер, без трейлера, Графіт.
 Menü oben, Szenenbilder, breite Vorschau, OLED-Schwarz.¦Меню вгорі, кадри зі сцен, широкий перегляд, OLED-чорний.

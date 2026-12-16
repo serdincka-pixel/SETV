@@ -1,6 +1,7 @@
 package com.ipvio.stream
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -23,5 +24,14 @@ class HeaderRoomLogicTest {
     @Test fun reserve_isNeverNegative() {
         assertTrue(HeaderRoomLogic.reserveDp(10f, 0f, 400f) >= 0f)
         assertEquals(0f, HeaderRoomLogic.reserveDp(10f, 0f, 400f), 0.0f)
+    }
+
+    @Test fun needsRoom_forGenreCardOrUpdateCard() {
+        // T-221: the update card shares the slot with the genre card
+        assertTrue(HeaderRoomLogic.needsRoom(genreRunning = true, genreTotal = 100, refreshVisible = false))
+        assertTrue(HeaderRoomLogic.needsRoom(genreRunning = false, genreTotal = 0, refreshVisible = true))
+        assertTrue(HeaderRoomLogic.needsRoom(genreRunning = true, genreTotal = 100, refreshVisible = true))
+        assertFalse(HeaderRoomLogic.needsRoom(genreRunning = true, genreTotal = 0, refreshVisible = false))
+        assertFalse(HeaderRoomLogic.needsRoom(genreRunning = false, genreTotal = 100, refreshVisible = false))
     }
 }

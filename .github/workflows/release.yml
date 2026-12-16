@@ -4,8 +4,8 @@ name: Release
 # See CLAUDE.md section 16 and docs/RELEASE.md.
 
 on:
-  push:
-    branches: [ main ]
+  # SE TV fork: releases are started by hand. Upstream ran this on every push to main; a new fork has no signing secrets yet.
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -126,18 +126,23 @@ jobs:
           APK=app/build/outputs/apk/release/app-release.apk
           APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -1)
           DIGEST=$("$APKSIGNER" verify --print-certs "$APK" | grep -m1 'certificate SHA-256 digest' | awk -F': ' '{print $NF}' | tr -d ' ')
-          EXPECTED=e447a64b67fa17ad8caf0372e93e8b52fc9809b9e4c17c75e8477538ebe8b560
-          echo "certificate SHA-256 digest: $DIGEST (published: $EXPECTED)"
+          # SE TV fork: set the repository variable SETV_CERT_SHA256 to the SHA-256 digest of the new release certificate.
+          EXPECTED="${{ vars.SETV_CERT_SHA256 }}"
+          echo "certificate SHA-256 digest: $DIGEST (published: ${EXPECTED:-not set})"
+          if [ -z "$EXPECTED" ]; then
+            echo "::warning::Repository variable SETV_CERT_SHA256 is not set; skipping the certificate guard for this first release."
+            exit 0
+          fi
           if [ "$DIGEST" != "$EXPECTED" ]; then
             echo "::error::Signing certificate $DIGEST differs from the published $EXPECTED. Nothing is published: installed apps could not update."
             exit 1
           fi
 
-      - name: Create IPVIO-Stream.apk and update.json
+      - name: Create SE-TV.apk and update.json
         run: |
-          cp app/build/outputs/apk/release/app-release.apk IPVIO-Stream.apk
-          SHA=$(sha256sum IPVIO-Stream.apk | cut -d' ' -f1)
-          printf '{\n  "versionCode": %s,\n  "versionName": "%s",\n  "apk": "IPVIO-Stream.apk",\n  "sha256": "%s",\n  "minSupportedCode": 0,\n  "mandatory": false\n}\n' \
+          cp app/build/outputs/apk/release/app-release.apk SE-TV.apk
+          SHA=$(sha256sum SE-TV.apk | cut -d' ' -f1)
+          printf '{\n  "versionCode": %s,\n  "versionName": "%s",\n  "apk": "SE-TV.apk",\n  "sha256": "%s",\n  "minSupportedCode": 0,\n  "mandatory": false\n}\n' \
             "${{ steps.version.outputs.code }}" "${{ steps.version.outputs.name }}" "$SHA" > update.json
           # Update dialog text: the first four highlight lines of the release notes, max 300 characters (Round17Logic.kt)
           NOTES_FILE="docs/release-notes/v${{ steps.version.outputs.name }}.md"
@@ -147,19 +152,19 @@ jobs:
           fi
           cat update.json
 
-      # Build provenance (issue #68): a signed statement that IPVIO-Stream.apk was built by this workflow from this commit.
-      # Check it with: gh attestation verify IPVIO-Stream.apk --repo Emrodev/IPVIO-Stream
+      # Build provenance (issue #68): a signed statement that SE-TV.apk was built by this workflow from this commit.
+      # Check it with: gh attestation verify SE-TV.apk --repo serdincka-pixel/SETV
       - name: Attest build provenance
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
-          subject-path: IPVIO-Stream.apk
+          subject-path: SE-TV.apk
 
       # Release text: docs/release-notes/v<versionName>.md if it exists (CLAUDE.md section 18), otherwise GitHub's PR list
       - name: Publish GitHub release
         run: |
           NOTES_FILE="docs/release-notes/v${{ steps.version.outputs.name }}.md"
           if [ -f "$NOTES_FILE" ]; then NOTES_ARGS=(--notes-file "$NOTES_FILE"); else NOTES_ARGS=(--generate-notes); fi
-          gh release create "v${{ steps.version.outputs.name }}" IPVIO-Stream.apk update.json \
+          gh release create "v${{ steps.version.outputs.name }}" SE-TV.apk update.json \
             --target "$GITHUB_SHA" \
-            --title "IPVIO Stream ${{ steps.version.outputs.name }}" \
+            --title "SE TV ${{ steps.version.outputs.name }}" \
             "${NOTES_ARGS[@]}"

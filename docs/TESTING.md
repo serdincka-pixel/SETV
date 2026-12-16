@@ -70,6 +70,10 @@ Automatic checks:
 | T46 | Header room for the genre card (T-217): reserved width, gap between buttons and card for several header paddings, never negative | exists (`HeaderRoomLogicTest`); 3/3 run with kotlinc 2.0.21, not yet with Gradle |
 | T47 | API keys from the phone remote (T-219): stored keys kept unless sent, blank and unknown fields ignored, code prefilled on the keys page, Setup row on the remote page | exists (`PhoneImportTest`, CI only; `RemoteLogicTest` 20/20 run with kotlinc 2.0.21) |
 | T48 | Banner reading shade (T-220): darkest at the left, never darker to the right, gone before the right edge, covers the text zone | exists (`BillboardLogicTest`); 21/21 run with kotlinc 2.0.21, not yet with Gradle |
+| T49 | Update card (T-221, issue #387): shown only while updating with a list on screen, done vs failed from the refresh error, running wins over a result, percent text, texts in all 16 languages, header room for the shared slot | exists (`RefreshBadgeLogicTest` 5/5, `HeaderRoomLogicTest` 4/4, `DictT221Test` 5/5); run with Gradle (testDebugUnitTest) on 16 Dec 2026 |
+| T50 | Cinema style (T-222): appended id 3, Midnight background, menu with labels, banner every 15 s, wide preview, own-hue tiles, change list, style texts in all 16 languages | exists (`StyleLogicTest` 14/14, `DictT212Test` 7/7); run with Gradle (testDebugUnitTest) on 16 Dec 2026 |
+| T51 | Live TV categories (T-223): genre categories off by default, shown/hidden per switch, one-time migration for existing installs, user's later choice kept | exists (`LiveGenreLogicTest` 4/4); run with Gradle (testDebugUnitTest) on 16 Dec 2026 |
+| T52 | SE TV rename (T-224): update URLs, APK asset choice, dictionary keys and translations in sync after the rename, style texts, Drive folder text | exists (`UpdateLogicTest`, `Round20Test`, `DictT212Test`, `DictConsistencyTest`, `DriveLogicTest`, full `testDebugUnitTest`); run with Gradle on 16 Dec 2026 |
 
 Manual checks on a device or Fire TV, for each release:
 

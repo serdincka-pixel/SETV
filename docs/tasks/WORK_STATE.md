@@ -1,3 +1,22 @@
+## UPDATE 2026-12-16 (3) - T-224 rename to SE TV and GitHub SETV
+
+- Done: app label/strings/rootProject name "SE TV"; all "IPVIO Stream"/brand strings in Kotlin (incl. dictionaries) replaced by SE TV; new brand assets (mark, wordmark, lockup, banner, adaptive/monochrome and legacy launcher icons); update URLs -> `serdincka-pixel/SETV`; release workflow manual with `SE-TV.apk` and `SETV_CERT_SHA256` guard; README fork attribution and quick start; register B-223, TESTING T52, task file T-224, CHANGELOG.
+- Checks: Gradle `testDebugUnitTest` + `assembleDebug` green (16 Dec 2026); aapt2 badging label "SE TV"; behaviour markers 529/0 missing after B-223; pushed to github.com/serdincka-pixel/SETV (public, branch main), upstream remote kept as `upstream`.
+- Not done: device test; SE TV release signing secrets (`ANDROID_KEYSTORE_*`, `SETV_CERT_SHA256`, Trakt ID) must be added to the SETV repo before a manual release. Trakt redirect URI still the original project's.
+
+## UPDATE 2026-12-16 (2) - T-223 Live TV: provider categories only by default
+
+- Done: `LiveSettings.genres` default off, one-time migration `ver` = 1 in `ipvio_livetv` (`LiveGenreLogic.genresDefault`), start page genre rows follow the switch (`LiveTab.kt`), hidden GEN keys ignored while off, Reset on Live TV & guide sets off; register B-222, TESTING T51, task file T-223, CHANGELOG.
+- Checks: Gradle `testDebugUnitTest` and `assembleDebug` run on 16 Dec 2026 (see TESTING T51). Not device tested.
+- TV note: the installed release 1.5.7 on the TCL TV keeps its stored `genres = true`; until a release with T-223 is installed, switch "Genre categories in Live TV" off under Settings > Live TV & guide.
+
+## UPDATE 2026-12-16 - T-221 update card (issue #387) and T-222 Cinema style
+
+- Done: T-221 update card at the top right while the shown playlist is refreshed (`RefreshBadge.kt`, `RefreshBadgeLogic.kt`, `HeaderRoomLogic.needsRoom`, spinner on the reload button, `DictT221.kt`); register B-220, TESTING T49. T-222 style "Cinema" appended as id 3 (`StyleLogic.CINEMA`, `BG_MIDNIGHT`, Style tab card, `DictT212.kt` two new rows); register B-221, TESTING T50.
+- Files changed: `RefreshBadge.kt`, `RefreshBadgeLogic.kt`, `DictT221.kt`, `MainActivity.kt`, `Header.kt`, `HeaderRoomLogic.kt`, `BrowseScreen.kt`, `Lang.kt`, `StyleLogic.kt`, `SettingsHub.kt`, `DictT212.kt`; tests `RefreshBadgeLogicTest.kt`, `DictT221Test.kt`, `HeaderRoomLogicTest.kt`, `StyleLogicTest.kt`, `DictT212Test.kt`; docs `CHANGELOG.md`, `docs/DESIGN.md`, `docs/FEATURES.md`, `docs/SETTINGS.md`, `docs/TESTING.md`, `docs/BEHAVIOUR-REGISTER.md`, task files T-221 and T-222.
+- Checks run with Gradle on Windows (Android Studio JBR 21, Android SDK): `testDebugUnitTest` all green (1510 tests, 2 skipped: `RefreshBadgeLogicTest` 5/5, `DictT221Test` 5/5, `HeaderRoomLogicTest` 4/4, `StyleLogicTest` 14/14, `DictT212Test` 7/7); `assembleDebug` built (`app/build/outputs/apk/debug/app-debug.apk`). Not run: device tests (B-220, B-221), 16-language native review.
+- Next free: T-223, B-222, TESTING T51. Open: device test of B-220 and B-221; native review of the `DictT221.kt` rows and the two new `DictT212.kt` rows.
+
 ## UPDATE 2026-12-10 - T-218 to T-220 (settings tabs, phone API keys, banner shade)
 
 - Done: T-218 settings tab row scrolls at once (B-217); T-219 API keys on the phone remote under Setup (B-218, SECURITY item 18); T-220 reading shade behind the banner text (B-219, DESIGN.md 4.6). Branch `claude/laughing-cori-nz4cc2` from `dev` after PR #303.

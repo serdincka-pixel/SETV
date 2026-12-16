@@ -81,9 +81,10 @@ Decided with issue #300 (T-212, plan `docs/design/issue-300-themes-plan.md`). A 
 
 | Style | Background | Menu | Start page | Banner changes | Trailer on the home screen | Card picture | When highlighted | Quick tiles |
 |---|---|---|---|---|---|---|---|---|
-| IPVIO (default) | Deep blue | left, icons only | Big preview | every 9 s | on | Cover | Info on the poster | own hues (`DS.TileLive` … `DS.TileMyList`) |
+| SE TV (default; "IPVIO" before T-224) | Deep blue | left, icons only | Big preview | every 9 s | on | Cover | Info on the poster | own hues (`DS.TileLive` … `DS.TileMyList`) |
 | Minimal | Graphite | left, icons only | Classic | never | off | Cover | Info on the poster | neutral (`DS.TileNeutral`) |
 | Modern dark | OLED black | top | Big preview | every 9 s | on | Still image | Wide scene image | neutral (`DS.TileNeutral`) |
+| Cinema (T-222) | Midnight | left, with labels | Big preview | every 15 s | on | Cover | Wide scene image | own hues |
 
 Rules:
 
@@ -298,7 +299,7 @@ Chosen mark: **a remote with a round hole and a white play sign**.
 
 **Stage C, package 10 (T-131, open points, not device tested):** simple mode channel numbers (position in the row), grey error code in `ErrorState` (sports). Not done: loading screen counters (playlist core, wait for the database branches), active tab dot (no active tab exists).
 
-**Styles (T-212a to T-212c, issue #300, not device tested):** section 2.6. Style tab first on Design and color (`SettingsHub.kt`), `StyleLogic.kt`, `AppSettings.applyStyle`, preview with the menu position (`DesignPreview.kt`), neutral quick tiles (`DS.TileNeutral`, `HomeScreen.kt`). Register B-209, B-210.
+**Styles (T-212a to T-212c, issue #300, not device tested):** section 2.6. Style tab first on Design and color (`SettingsHub.kt`), `StyleLogic.kt`, `AppSettings.applyStyle`, preview with the menu position (`DesignPreview.kt`), neutral quick tiles (`DS.TileNeutral`, `HomeScreen.kt`). Register B-209, B-210. T-222 adds the optional style "Cinema" (appended as id 3, register B-221).
 
 **Kicker without bar (T-213, not device tested):** `Kicker` (`Billboard.kt`) shows its text only, in every style; the row keeps the old bar height, so titles do not move. Register B-211.
 

@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- App (T-224): renamed the app to SE TV. Launcher name, in-app texts and all translations now say "SE TV"; new SE TV brand assets (mark, wordmark, lockup, TV banner, launcher icons); settings style and background names use SE TV. In-app updates check the releases of github.com/serdincka-pixel/SETV; the release workflow publishes `SE-TV.apk` and is started by hand. README credits the original IPVIO Stream project (GPL-3.0). Internal package name `com.ipvio.stream`, stored keys, backup formats and the Trakt callback stay unchanged. Not device tested
+
+- Home and header (T-221, issue #387): a small update card at the top right shows while the playlist is refreshed in the background (reload button in the header, start refresh and daily/hourly refresh). It shows a progress ring or spinner, percent and size, or the current phase. After the update it confirms "Playlist updated" for a few seconds or shows the error ("Not updated" with the error text). While downloading or parsing, the reload button shows a spinner. The card shares the slot with the genre detection card and the header keeps room for it. New texts translated into all app languages (drafted by the assistant, native review open). Not device tested
+- Styles (T-222, issue #300): new style "Cinema" on Settings > Design and color > Style: Midnight background, menu with labels, slower banner (every 15 s), wide scene preview; the colour theme stays the user's choice. Existing styles and stored style choices are unchanged. New texts translated into all app languages (drafted by the assistant, native review open). Not device tested
+- Live TV (T-223): automatic genre categories ("Sport", "Movies", "Documentaries", "Kids", "News", "Music") are now off by default, so the category column lists only the provider's own groups in the provider's order (like TiviMate). The genre rows on the Live TV start page follow the same switch. The switch "Genre categories in Live TV" (Settings > Live TV & guide) stays and turns them back on. Existing installs switch to off once after the update, later choices are kept; "Reset" on Live TV & guide returns to off. No new texts. Not device tested
+
 ## 1.5.7 (versionCode 23)
 
 - Docs: README screenshots updated with new images of the home screen, movies, series, TV guide, sports hub, search, settings, design, and the phone remote.

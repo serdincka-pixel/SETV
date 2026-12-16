@@ -1,3 +1,8 @@
+﻿## 16 Dec 2026 - T-221, T-222
+
+- T-221: the 4 rows of `DictT221` in `app/src/main/java/com/ipvio/stream/DictT221.kt` (update card: updating, updated, not updated, all up to date), all 16 languages drafted by the assistant, native review open.
+- T-222: the 2 new rows of `DictT212` in `app/src/main/java/com/ipvio/stream/DictT212.kt` (style name Cinema, its description), all 16 languages drafted by the assistant, native review open.
+
 # Translation queue (pre-release check, 8 Dec 2026)
 
 Texts flagged by `.claude/scripts/pre-release-check.py` section 2. Each needs real translations in the flagged languages.
@@ -659,3 +664,4 @@ Count: 614 unique texts (455 short labels, 159 long descriptions)
 ## T-212b style tab (translated into all app languages in `DictT212.kt`; native review open)
 
 The 12 rows of `DictT212` in `app/src/main/java/com/ipvio/stream/DictT212.kt` (English: "Style", "Minimal", "Modern dark", the three style descriptions, "Changes: {0}", "This style is set.", "Home screen settings apply to all profiles.", the tab hint, "Style "{0}" applied", "Card picture"). The German keys are listed only in that file (CLAUDE.md section 4).
+

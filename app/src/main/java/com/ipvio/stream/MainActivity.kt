@@ -786,8 +786,9 @@ private fun AppContent() {
             SettingsNav.openPage = 2
             goTab(MenuLogic.SETTINGS)
         }
-        // Genre detection in the background: unobtrusive at the top right, never in the player
-        if (p == null && !adding) MetaBadge(Modifier.align(Alignment.TopEnd).padding(top = 16.dp, end = MetaBadgeEnd))
+        // Genre detection and playlist update in the background: unobtrusive at the top right, never in the player.
+        // T-221 (issue #387): the update card takes the slot while the shown playlist is refreshed and briefly after.
+        if (p == null && !adding) RefreshBadgeHost(Modifier.align(Alignment.TopEnd).padding(top = 16.dp, end = MetaBadgeEnd))
         remindNow?.let { r ->
             ReminderCard(r, Modifier.align(Alignment.TopCenter).padding(top = 24.dp), onClose = { remindNow = null }) {
                 remindNow = null
