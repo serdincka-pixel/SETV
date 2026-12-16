@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 1.6.0 (versionCode 24)
+
 - App (T-224): renamed the app to SE TV. Launcher name, in-app texts and all translations now say "SE TV"; new SE TV brand assets (mark, wordmark, lockup, TV banner, launcher icons); settings style and background names use SE TV. In-app updates check the releases of github.com/serdincka-pixel/SETV; the release workflow publishes `SE-TV.apk` and is started by hand. README credits the original IPVIO Stream project (GPL-3.0). Internal package name `com.ipvio.stream`, stored keys, backup formats and the Trakt callback stay unchanged. Not device tested
 
 - Home and header (T-221, issue #387): a small update card at the top right shows while the playlist is refreshed in the background (reload button in the header, start refresh and daily/hourly refresh). It shows a progress ring or spinner, percent and size, or the current phase. After the update it confirms "Playlist updated" for a few seconds or shows the error ("Not updated" with the error text). While downloading or parsing, the reload button shows a spinner. The card shares the slot with the genre detection card and the header keeps room for it. New texts translated into all app languages (drafted by the assistant, native review open). Not device tested
