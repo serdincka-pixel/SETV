@@ -2,7 +2,8 @@
 
 - Done: app label/strings/rootProject name "SE TV"; all "IPVIO Stream"/brand strings in Kotlin (incl. dictionaries) replaced by SE TV; new brand assets (mark, wordmark, lockup, banner, adaptive/monochrome and legacy launcher icons); update URLs -> `serdincka-pixel/SETV`; release workflow manual with `SE-TV.apk` and `SETV_CERT_SHA256` guard; README fork attribution and quick start; register B-223, TESTING T52, task file T-224, CHANGELOG.
 - Checks: Gradle `testDebugUnitTest` + `assembleDebug` green (16 Dec 2026); aapt2 badging label "SE TV"; behaviour markers 529/0 missing after B-223; pushed to github.com/serdincka-pixel/SETV (public, branch main), upstream remote kept as `upstream`.
-- Not done: device test; SE TV release signing secrets (`ANDROID_KEYSTORE_*`, `SETV_CERT_SHA256`, Trakt ID) must be added to the SETV repo before a manual release. Trakt redirect URI still the original project's.
+- Release: signing key generated (`se-tv-release.jks`, `keystore.properties`, both ignored by Git; backup copy and `README.txt` in `../setv-signing-backup/`), GitHub secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD` and variable `SETV_CERT_SHA256` set; version 1.6.0 (versionCode 24), CHANGELOG section and `docs/release-notes/v1.6.0.md` added; workflow run 49898790757 green (test and release jobs), release `v1.6.0` published with `SE-TV.apk` (23.6 MB, sha256 beff2550…9bf2fc) and `update.json`; apksigner certificate digest matches `9583270c1dd16e6cc7e9785700611f4832fd2b6f253b96912150ff491c0a0a48`. The lint step of the test job reports exit code 1 (allowed, not blocking). Trakt/Google ID secrets are not set (optional features hidden in the release).
+- Not done: device test. Trakt redirect URI still the original project's.
 
 ## UPDATE 2026-12-16 (2) - T-223 Live TV: provider categories only by default
 

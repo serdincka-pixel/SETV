@@ -217,7 +217,11 @@ The full list of known items is in [docs/SECURITY.md](docs/SECURITY.md).
 
 ## Verify the APK
 
-Every release APK is signed with the SE TV project certificate. The SHA-256 digest of that certificate is published with the release notes and in the repository variable `SETV_CERT_SHA256`.
+Every release APK is signed with the SE TV project certificate (repository variable `SETV_CERT_SHA256`). The SHA-256 digest of that certificate is:
+
+```
+9583270c1dd16e6cc7e9785700611f4832fd2b6f253b96912150ff491c0a0a48
+```
 
 To check a downloaded `SE-TV.apk`:
 
@@ -225,7 +229,7 @@ To check a downloaded `SE-TV.apk`:
 apksigner verify --print-certs SE-TV.apk
 ```
 
-The line `certificate SHA-256 digest` must show the digest of the SE TV release. `apksigner` is part of the Android SDK build-tools.
+The line `certificate SHA-256 digest` must show the digest above. `apksigner` is part of the Android SDK build-tools.
 
 Releases built by GitHub Actions also carry a build provenance attestation, which shows that the file was built from this repository by its release workflow. Check it with the [GitHub CLI](https://cli.github.com/):
 
