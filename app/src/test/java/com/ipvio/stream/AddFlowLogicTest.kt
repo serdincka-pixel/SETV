@@ -24,4 +24,13 @@ class AddFlowLogicTest {
         assertFalse(AddFlowLogic.keepsSettingsPage(MenuLogic.SETTINGS, false))
         assertFalse(AddFlowLogic.keepsSettingsPage(MenuLogic.HOME, true))
     }
+
+    @Test fun addScreenOpensOnStartOnlyWithoutSavedListOrWhenResumingAdd() {
+        // T-225: a saved list that is still being recovered does not open the add screen
+        assertFalse(AddFlowLogic.opensAddOnStart("http://example.test/list.m3u", false, false))
+        assertFalse(AddFlowLogic.opensAddOnStart(null, false, true))
+        assertTrue(AddFlowLogic.opensAddOnStart(null, false, false))
+        assertTrue(AddFlowLogic.opensAddOnStart("http://example.test/list.m3u", true, false))
+        assertTrue(AddFlowLogic.opensAddOnStart(null, true, true))
+    }
 }

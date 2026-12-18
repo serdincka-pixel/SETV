@@ -74,6 +74,7 @@ Automatic checks:
 | T50 | Cinema style (T-222): appended id 3, Midnight background, menu with labels, banner every 15 s, wide preview, own-hue tiles, change list, style texts in all 16 languages | exists (`StyleLogicTest` 14/14, `DictT212Test` 7/7); run with Gradle (testDebugUnitTest) on 16 Dec 2026 |
 | T51 | Live TV categories (T-223): genre categories off by default, shown/hidden per switch, one-time migration for existing installs, user's later choice kept | exists (`LiveGenreLogicTest` 4/4); run with Gradle (testDebugUnitTest) on 16 Dec 2026 |
 | T52 | SE TV rename (T-224): update URLs, APK asset choice, dictionary keys and translations in sync after the rename, style texts, Drive folder text | exists (`UpdateLogicTest`, `Round20Test`, `DictT212Test`, `DictConsistencyTest`, `DriveLogicTest`, full `testDebugUnitTest`); run with Gradle on 16 Dec 2026 |
+| T53 | Start without the add screen while a saved playlist is being recovered (T-225): `opensAddOnStart` cases (saved list, recovering copy, first start, interrupted add) | exists (`AddFlowLogicTest`); see WORK_STATE for the Gradle run |
 
 Manual checks on a device or Fire TV, for each release:
 

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 1.6.1 (versionCode 25)
+
+- Playlists (T-225, B-224): when the saved playlist list cannot be read yet at a start (Android keystore not ready right after a box start), the app no longer opens the add-playlist screen and asks for the M3U link or login again. The home screen waits with the loading skeleton while the app retries, and the saved playlist is loaded automatically as soon as the stored copy can be read. The add screen opens only on a first start without a playlist, for an interrupted add, or from "Add playlist". Not device tested
+
 ## 1.6.0 (versionCode 24)
 
 - App (T-224): renamed the app to SE TV. Launcher name, in-app texts and all translations now say "SE TV"; new SE TV brand assets (mark, wordmark, lockup, TV banner, launcher icons); settings style and background names use SE TV. In-app updates check the releases of github.com/serdincka-pixel/SETV; the release workflow publishes `SE-TV.apk` and is started by hand. README credits the original IPVIO Stream project (GPL-3.0). Internal package name `com.ipvio.stream`, stored keys, backup formats and the Trakt callback stay unchanged. Not device tested

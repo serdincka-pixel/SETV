@@ -282,6 +282,15 @@ object PlaylistStore {
     var error by mutableStateOf<String?>(null)
     /** #112: a saved playlist list exists but could not be decrypted, so the app starts empty. Shown on the empty home screen. */
     var unreadable by mutableStateOf(false)
+    /** T-225: the stored playlist copies are being retried at the start (late keystore); the start waits for that recovery. */
+    var recovering by mutableStateOf(false)
+        private set
+    /** T-225: plain start flag, set before the main thread coroutine runs, so the first composition sees the recovery. */
+    @Volatile private var startRetryPending = false
+    val startingRecovery: Boolean get() = recovering || startRetryPending
+    /** T-225: bumped on the main thread when [recoverUnreadable] merged saved playlists back, so the start can load them. */
+    var recoveryTick by mutableIntStateOf(0)
+        private set
     /**
      * Updating failed while the old list is still shown (the old list stays). Before, this stayed silent, so it looked as if
      * the playlist simply did not update. Shown in the playlist settings; cleared by the next successful load.
@@ -328,6 +337,12 @@ object PlaylistStore {
     var catOrder by mutableStateOf<Map<String, Int>>(emptyMap())
     val lists = mutableStateListOf<PL>()
     var active by mutableIntStateOf(0)
+    /**
+     * T-225: plain copy of the active address for [savedUrl]. The start reads the stored list on the preread thread; reading
+     * the Compose state `lists`/`active` from the first composition could see the state before that write and wrongly open
+     * the add screen. Kept in step by [ensureOnce] and [persist].
+     */
+    @Volatile private var savedActiveUrl: String? = null
 
     // ------------------------------------------------------------------ several playlists at the same time (round 20)
     /** Further playlists shown in addition to the active one (key = hash of the address, see [MultiLogic]). */
@@ -537,11 +552,13 @@ object PlaylistStore {
         val old = p.getString("url", null)
         if (lists.isEmpty() && old != null) lists.add(PL(hostOf(old), old))
         active = p.getInt("active", 0).coerceIn(0, maxOf(lists.size - 1, 0))
+        savedActiveUrl = lists.getOrNull(active)?.url
         multi = MultiLogic.decodeKeys(p.getString("multi", null))
         initHealth(c)
         syncFailover(c)
         if (enc == null && lists.isNotEmpty()) persist(c)   // taking over the old plaintext list (after "active" is set)
         // T-175 (#255): right after a box start the keystore may not be ready yet: try again for about a minute
+        // T-225: the start screen waits for this recovery instead of opening the add screen
         if (hasUnreadable(c)) retryUnreadable(c, delayFirst = true)
     }
 
@@ -559,20 +576,30 @@ object PlaylistStore {
      */
     fun retryUnreadable(c: Context, delayFirst: Boolean = false) {
         val app = c.applicationContext
+        // T-225: before the first read finished, the start retry (delayFirst) takes over; a single pass on resume only runs after it
+        if (!inited && !delayFirst) return
         if (retrying) return
         retrying = true
+        if (delayFirst) startRetryPending = true
         switchScope.launch {
             try {
+                if (delayFirst) recovering = true
                 var tries = 0
                 while (true) {
                     if (delayFirst || tries > 0) delay(5_000)
+                    val before = lists.size
                     val done = withContext(Dispatchers.IO) { runCatching { recoverUnreadable(app) }.getOrDefault(false) }
+                    // T-225: playlists came back (main thread): the start loads them without the add screen
+                    if (lists.size > before) recoveryTick++
                     tries++
                     if (done || !hasUnreadable(app) || !delayFirst || tries >= 12) break
                 }
                 // #112: tells a late keystore (recovered above) from a key that stays missing, in the next report
                 if (hasUnreadable(app)) Diag.note("Saved playlists: still not readable after $tries tries (secure key late or missing)")
-            } finally { retrying = false }
+            } finally {
+                retrying = false
+                if (delayFirst) { recovering = false; startRetryPending = false }
+            }
         }
     }
 
@@ -634,6 +661,7 @@ object PlaylistStore {
         }
         if (token != null) e.putString("lists_enc", token).remove("lists")
         else e.putString("lists", a.toString()).remove("lists_enc")
+        savedActiveUrl = lists.getOrNull(active)?.url
         e.commit()   // T-175 (#255): written at once, not later (a box that is switched off right after adding lost the list)
     }
 
@@ -707,7 +735,7 @@ object PlaylistStore {
         } catch (e: Exception) { "Playlist" }
     }
 
-    fun savedUrl(c: Context): String? { ensure(c); return lists.getOrNull(active)?.url }
+    fun savedUrl(c: Context): String? { ensure(c); return savedActiveUrl }
 
     /**
      * T-171 (#232): reload of the active playlist started by the button in the home header, like "Aktive Playlist neu laden"

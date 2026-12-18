@@ -829,7 +829,7 @@ fun HomeScreen(
                 PlaylistStore.loading && all.isEmpty() && PlaylistStore.heavy && (!keepSettings || PlaylistStore.langAsk != null || PlaylistStore.contentAsk != null) -> PlaylistLoadingOverlay()
                 // The settings page stays mounted while the list is empty or being rebuilt (e.g. after a playlist mode switch):
                 // replacing it would drop the focus, and the next OK press could land on "Add playlist"
-                !keepSettings && ((PlaylistStore.loading && all.isEmpty()) || computing) -> SkeletonHome()
+                !keepSettings && ((PlaylistStore.loading && all.isEmpty()) || (PlaylistStore.startingRecovery && all.isEmpty()) || computing) -> SkeletonHome()
                 !keepSettings && all.isEmpty() -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
                         val err = PlaylistStore.error

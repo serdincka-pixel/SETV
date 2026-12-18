@@ -1,3 +1,16 @@
+## UPDATE 2026-12-18 (2) - T-225 release 1.6.1 built, installed and checked on the TCL TV
+
+- Extra finding: the first 1.6.1 test launch on the TV still opened the add screen once. Cause: the start read the saved list on the preread thread into Compose state, and the first composition could miss the write. `PlaylistStore.savedUrl` now returns a plain `savedActiveUrl` copy kept in step by `ensureOnce` and `persist`; `startingRecovery` is also true from a plain start flag before the main thread coroutine runs.
+- Built: release APK 1.6.1 (versionCode 25), signed with the SE TV key (SHA-256 9583270c...0a0a48, matches the published key). `pre-release-check.py`: 0 errors, 3 warnings (no `apksigner` in its PATH, touched-file behaviour list, build file changed), 11 passed.
+- Device check on 192.168.2.100 (TCL Smart TV, Android 11): `adb install -r` over 1.6.0 kept the data; first launch after the update and 3 force-stop cold starts all showed the home screen with the saved playlist, no add screen. Not tested: full TV reboot / late keystore on this box (B-224 step 1).
+- Docs: `docs/release-notes/v1.6.1.md` (check-release-notes OK, 264/300 highlights), CHANGELOG 1.6.1 section, WORK_STATE. Nothing committed or pushed yet.
+
+## UPDATE 2026-12-18 - T-225 no add screen while a saved playlist is being recovered
+
+- Done: `PlaylistStore.recovering` / `startingRecovery` / `recoveryTick`, `AddFlowLogic.opensAddOnStart`, `MainActivity` opens the add screen only for a first start or an interrupted add and loads a recovered list like a normal start, `HomeScreen` shows `SkeletonHome` while the recovery runs; `AddFlowLogicTest` 5/5; register B-224, TESTING T53, task file T-225, CHANGELOG, behaviour-check 533 markers 0 missing, english-check clean.
+- Checks: Gradle `:app:testDebugUnitTest --tests com.ipvio.stream.AddFlowLogicTest` green on 18 Dec 2026 (5 tests). Not run: full `testDebugUnitTest`, `assembleRelease`, device test of B-224 (needs a box with a late keystore).
+- Next free: T-226, B-225, TESTING T54. Open: device test of B-224 after a box start; verify the user's TV case (SE TV 1.6.0 asked for the M3U list again on start).
+
 ## UPDATE 2026-12-16 (3) - T-224 rename to SE TV and GitHub SETV
 
 - Done: app label/strings/rootProject name "SE TV"; all "IPVIO Stream"/brand strings in Kotlin (incl. dictionaries) replaced by SE TV; new brand assets (mark, wordmark, lockup, banner, adaptive/monochrome and legacy launcher icons); update URLs -> `serdincka-pixel/SETV`; release workflow manual with `SE-TV.apk` and `SETV_CERT_SHA256` guard; README fork attribution and quick start; register B-223, TESTING T52, task file T-224, CHANGELOG.

@@ -279,7 +279,9 @@ private fun AppContent() {
     }
     // Interrupted in the middle of adding last time (crash, power loss): the add screen automatically continues loading
     val resumeAdd = remember { PlaylistStore.pending(ctx)?.autoResume == true }
-    var adding by remember { mutableStateOf(PlaylistStore.savedUrl(ctx) == null || resumeAdd) }
+    // T-225: a saved list that is still unreadable (late keystore) waits for the recovery; it must not open the add screen
+    val startSaved = remember { PlaylistStore.savedUrl(ctx) }
+    var adding by remember { mutableStateOf(AddFlowLogic.opensAddOnStart(startSaved, resumeAdd, PlaylistStore.startingRecovery)) }
     // Top detail page (Item or PersonRef) plus back stack, so Back retraces Movie → Person → Movie
     var top by remember { mutableStateOf<Any?>(null) }
     val trail = remember { mutableStateListOf<Any>() }
@@ -351,6 +353,20 @@ private fun AppContent() {
             // Other playlists with their own plan that is due: in the background, after the first screens
             delay(StartupLogic.OTHER_PLAYLISTS_DELAY_MS)
             Calm.await()   // T-096
+            runCatching { PlaylistStore.refreshOthersDue(ctx) }
+        }
+    }
+
+    // T-225: the saved list copies could be read again after a late keystore: load the playlist as at a normal start
+    val recoveryTick = PlaylistStore.recoveryTick
+    LaunchedEffect(recoveryTick) {
+        if (recoveryTick == 0 || adding || PlaylistStore.shownUrl != null || PlaylistStore.loading) return@LaunchedEffect
+        PlaylistStore.savedUrl(ctx)?.let { u ->
+            val skip = !SettingsLogic.refreshDue(PlaylistRefresh.effective(ctx, u), PlaylistRefresh.lastFor(ctx, u), System.currentTimeMillis(), General.zone())
+            val ok = PlaylistStore.load(ctx, u, false, skip, startup = true)
+            if (StartupLogic.shouldMarkRefreshed(ok, skip, PlaylistStore.refreshError)) PlaylistRefresh.markFor(ctx, u)
+            delay(StartupLogic.OTHER_PLAYLISTS_DELAY_MS)
+            Calm.await()
             runCatching { PlaylistStore.refreshOthersDue(ctx) }
         }
     }
