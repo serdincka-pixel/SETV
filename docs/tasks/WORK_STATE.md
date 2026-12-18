@@ -3,7 +3,8 @@
 - Extra finding: the first 1.6.1 test launch on the TV still opened the add screen once. Cause: the start read the saved list on the preread thread into Compose state, and the first composition could miss the write. `PlaylistStore.savedUrl` now returns a plain `savedActiveUrl` copy kept in step by `ensureOnce` and `persist`; `startingRecovery` is also true from a plain start flag before the main thread coroutine runs.
 - Built: release APK 1.6.1 (versionCode 25), signed with the SE TV key (SHA-256 9583270c...0a0a48, matches the published key). `pre-release-check.py`: 0 errors, 3 warnings (no `apksigner` in its PATH, touched-file behaviour list, build file changed), 11 passed.
 - Device check on 192.168.2.100 (TCL Smart TV, Android 11): `adb install -r` over 1.6.0 kept the data; first launch after the update and 3 force-stop cold starts all showed the home screen with the saved playlist, no add screen. Not tested: full TV reboot / late keystore on this box (B-224 step 1).
-- Docs: `docs/release-notes/v1.6.1.md` (check-release-notes OK, 264/300 highlights), CHANGELOG 1.6.1 section, WORK_STATE. Nothing committed or pushed yet.
+- Docs: `docs/release-notes/v1.6.1.md` (check-release-notes OK, 264/300 highlights), CHANGELOG 1.6.1 section, WORK_STATE.
+- Released: commit `a97ed6c` pushed to `origin/main`; release workflow run `50353859513` green (test and release jobs); GitHub release `v1.6.1` published with `SE-TV.apk` (sha256 `8ea1838211f8c513c24195cf980a7797d7133c0364690f0276923b64b0f3be53`, matches update.json) and `update.json`; downloaded APK certificate SHA-256 `9583270c1dd16e6cc7e9785700611f4832fd2b6f253b96912150ff491c0a0a48` matches the published SE TV key.
 
 ## UPDATE 2026-12-18 - T-225 no add screen while a saved playlist is being recovered
 
